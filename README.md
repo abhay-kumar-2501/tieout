@@ -1,5 +1,7 @@
 # Tie-Out
 
+[![CI](https://github.com/abhay-kumar-2501/tieout/actions/workflows/ci.yml/badge.svg)](https://github.com/abhay-kumar-2501/tieout/actions/workflows/ci.yml)
+
 Tie-Out sizes the procurement savings of a merger from the two companies' purchasing extracts. It matches vendors and items across them, then walks the naive savings figure down to a defensible range, with every dollar traceable to source rows.
 
 **Live:** [app](https://tie-out.streamlit.app/) · [landing page](https://abhay-kumar-2501.github.io/tieout/)
@@ -143,7 +145,6 @@ data/demo/       generated demo files, precomputed results, scorecard.json
 data/samples/    the other sample mergers' results; data/samples.json lists all four
 data/truth/      truth files per seed, read only by evaluation/
 docs/            PRD.md, ARCHITECTURE.md, screenshots/
-HUMAN_TODO.md    tasks left to the owner
 BUILD_NOTES.md   decisions and shortfalls recorded during the build
 ```
 
