@@ -33,9 +33,9 @@ class TourStep:
 STEPS: tuple[TourStep, ...] = (
     TourStep(
         "The bridge",
-        "A plain best-of-both formula says the merger is worth far more than it is. The bridge "
-        "takes that naive figure down, one named step at a time, to a defensible range. Click "
-        "any bar to see what it removed.",
+        "A quick estimate says the merger is worth far more than it is. The bridge takes that "
+        "quick estimate down, one named step at a time, to what holds up. Click any bar to "
+        "see what it removed.",
         "bridge.png",
         "overview",
         "Go to the bridge on the Overview",
@@ -43,7 +43,7 @@ STEPS: tuple[TourStep, ...] = (
     TourStep(
         "The scorecard",
         "Matching accuracy is measured against hidden truth on a held-out dataset, next to what "
-        "a naive fuzzy match would have got wrong.",
+        "a plain fuzzy match would have got wrong.",
         "scorecard.png",
         "matching",
         "Go to the scorecard on Matching",
@@ -54,7 +54,7 @@ STEPS: tuple[TourStep, ...] = (
         "source rows side by side.",
         "tieout.png",
         "synergies",
-        "Go to Synergies and open a bar",
+        "Go to Savings and open a bar",
     ),
     TourStep(
         "The price of resilience",
@@ -66,7 +66,7 @@ STEPS: tuple[TourStep, ...] = (
     ),
     TourStep(
         "The unit trap",
-        "A 12-times price gap is often a box of 12, not a saving. Unit-of-measure errors are "
+        "A 12-times price gap is often a box of 12, not a saving. Unit mix-ups are "
         "caught first and shown, so they never reach the answer.",
         "unit_trap.png",
         "matching",

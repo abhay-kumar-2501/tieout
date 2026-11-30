@@ -3,8 +3,8 @@
 **Numbers (PRD 6.11).** Headline figures are a range with one shared unit,
 each end rounded to the nearest $1M when the upper end is $10M or more and to
 the nearest $0.1M otherwise (``$8–12M``); tables round to the nearest thousand
-(``$184k``); unit prices show four decimals; percentages one decimal; negative
-values carry a minus sign, never brackets.
+(``$184k``, or ``$32.3M`` from $1M up); unit prices show four decimals; percentages one
+decimal; negative values carry a minus sign, never brackets.
 
 **Currency.** Money is written in the run's reporting currency: ``$`` for USD,
 otherwise the ISO code as a prefix (``EUR 6–13M``, ``EUR 184k``). The code is
@@ -140,8 +140,11 @@ def money(value: float) -> str:
 
 
 def thousands(value: float) -> str:
-    """A table figure to the nearest thousand: ``$184k``, ``−$12k``."""
+    """A table figure: nearest thousand (``$184k``, ``−$12k``), or ``$32.3M`` from $1M up."""
     rounded = _clean_zero(round(value / 1_000))
+    if abs(rounded) >= 1_000:
+        millions = _clean_zero(round(value / (_MILLION / 10)) / 10)
+        return f"{_sign(millions)}{currency_prefix()}{abs(millions):,.1f}M"
     return f"{_sign(rounded)}{currency_prefix()}{abs(rounded):,.0f}k"
 
 

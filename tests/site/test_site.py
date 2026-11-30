@@ -154,7 +154,8 @@ def test_sample_rotation_controls():
     for asset in ("workbook", "deck", "bridge"):
         assert f'data-asset="{asset}"' in html
     script = (SITE / "main.js").read_text(encoding="utf-8")
-    assert "Math.random()" in script and "TIEOUT.samples" in script
+    assert "Math.random()" not in script and "var start = 0;" in script
+    assert "TIEOUT.samples" in script
 
 
 def test_workflow_is_manual_only():

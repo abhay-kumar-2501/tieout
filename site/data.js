@@ -4,7 +4,7 @@ const TIEOUT = {
   "samples": [
     {
       "id": "demo",
-      "label": "Two mid-size manufacturers, $522M combined spend",
+      "label": "Two mid-size manufacturers, $522M a year in combined purchases",
       "naive": 32336297.803873297,
       "defensible_recurring": {
         "base": 9608632.765002705,
@@ -675,7 +675,7 @@ const TIEOUT = {
     },
     {
       "id": "bolt_on",
-      "label": "Small bolt-on acquisition, $232M combined spend",
+      "label": "Small bolt-on acquisition, $232M a year in combined purchases",
       "naive": 6285735.886207168,
       "defensible_recurring": {
         "base": 2791713.1128055356,
@@ -1311,7 +1311,7 @@ const TIEOUT = {
     },
     {
       "id": "messy_data",
-      "label": "Merger with messy master data, $263M combined spend",
+      "label": "Merger with messy master data, $263M a year in combined purchases",
       "naive": 23561785.49408795,
       "defensible_recurring": {
         "base": 4332049.596699124,
@@ -2016,7 +2016,7 @@ const TIEOUT = {
     },
     {
       "id": "high_overlap",
-      "label": "Two firms with overlapping suppliers, $312M combined spend",
+      "label": "Two firms with overlapping suppliers, $312M a year in combined purchases",
       "naive": 18656205.414814956,
       "defensible_recurring": {
         "base": 5396286.437833104,

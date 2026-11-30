@@ -3,7 +3,7 @@
   "samples": [
     {
       "id": "demo",
-      "label": "Two mid-size manufacturers, $522M combined spend",
+      "label": "Two mid-size manufacturers, $522M a year in combined purchases",
       "title": "Two mid-size manufacturers",
       "seed": 4,
       "profile": "default",
@@ -13,7 +13,7 @@
     },
     {
       "id": "bolt_on",
-      "label": "Small bolt-on acquisition, $232M combined spend",
+      "label": "Small bolt-on acquisition, $232M a year in combined purchases",
       "title": "Small bolt-on acquisition",
       "seed": 5,
       "profile": "bolt_on",
@@ -23,7 +23,7 @@
     },
     {
       "id": "messy_data",
-      "label": "Merger with messy master data, $263M combined spend",
+      "label": "Merger with messy master data, $263M a year in combined purchases",
       "title": "Merger with messy master data",
       "seed": 6,
       "profile": "messy",
@@ -33,7 +33,7 @@
     },
     {
       "id": "high_overlap",
-      "label": "Two firms with overlapping suppliers, $312M combined spend",
+      "label": "Two firms with overlapping suppliers, $312M a year in combined purchases",
       "title": "Two firms with overlapping suppliers",
       "seed": 7,
       "profile": "high_overlap",

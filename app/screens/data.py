@@ -32,7 +32,7 @@ screen_intro(
 )
 
 if upload_ui.is_active():
-    headline("Add your two purchasing files and Tie-Out sizes the synergies from them.")
+    headline("Add your two purchasing files and Tie-Out sizes the savings from them.")
     upload_ui.render_upload_flow()
 else:
     results = state.current_results()

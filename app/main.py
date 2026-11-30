@@ -18,7 +18,7 @@ PAGES = [
     ("Overview", "overview"),
     ("Data", "data"),
     ("Matching", "matching"),
-    ("Synergies", "synergies"),
+    ("Savings", "synergies"),
     ("Risk & roadmap", "risk_roadmap"),
     ("Assumptions", "assumptions"),
     ("Export", "export"),
@@ -33,5 +33,6 @@ pages = [
 ]
 current = st.navigation(pages, position="top")
 inject_style()
-render_header()
+if current.title != "Overview":  # the Overview shows its headline first, then the controls
+    render_header()
 current.run()

@@ -19,10 +19,12 @@ from components.style import esc, icon_badge
 __all__ = [
     "EXPLORE",
     "GLOSSARY",
+    "PLAIN_LABELS",
     "STEP_REASONS",
     "ExploreCard",
     "glossary_popover",
     "page_link",
+    "plain_label",
     "render_explore",
     "render_glossary",
     "screen_intro",
@@ -31,15 +33,15 @@ __all__ = [
 
 #: Term -> one plain sentence or two. Keys are the words as they appear on screen.
 GLOSSARY: dict[str, str] = {
-    "Naive figure": (
-        "The quick estimate: every price gap between the two companies counted as a saving, "
-        "with no checks. It is the figure the merger case usually starts from."
+    "Quick estimate": (
+        "Every price gap between the two companies counted as a saving, with no checks. "
+        "It is the figure the merger case usually starts from."
     ),
-    "Defensible saving": (
+    "Saving that holds up": (
         "What is left once every saving that cannot be checked or will not happen is "
         "removed. Each dollar traces back to rows in both companies' files."
     ),
-    "Run-rate saving": (
+    "Saved every year": (
         "The saving you get every year once the changes are in place. One-off amounts, "
         "such as cash freed or costs paid once, are kept apart and never added to it."
     ),
@@ -104,9 +106,10 @@ GLOSSARY: dict[str, str] = {
     "Sole source": "An item or category bought from only one supplier: no fallback if it fails.",
     "Clean team and integration office": (
         "Before a deal closes, competition law lets only a small ring-fenced clean team see "
-        "the other company's prices and supplier names. The clean-team view shows full "
-        "detail; the integration-office view hides names and prices. Here it is a "
-        "presentation, not a security control."
+        'the other company\'s prices and supplier names. "Show supplier names and prices" is '
+        'the clean-team view: full detail. "Hide confidential details" is the '
+        "integration-office view: names and prices are hidden. Here it is a presentation, "
+        "not a security control."
     ),
     "Scenario": "A saved set of assumptions, so you can compare one what-if with another.",
     "Tornado chart": (
@@ -149,9 +152,32 @@ STEP_REASONS: dict[str, str] = {
 }
 
 
+#: Bridge bar label as the engine names it -> the plain words shown in the app. They match
+#: the landing page's bridge, so both front doors name every step the same way.
+PLAIN_LABELS: dict[str, str] = {
+    "Naive figure": "Quick estimate",
+    "Unit-of-measure errors": "Unit mix-ups",
+    "Unverified matches": "Unproven matches",
+    "Spot-price benchmark": "One-off low prices",
+    "Internal variance": "Gaps inside one company",
+    "Non-comparable terms": "Different delivery terms",
+    "Contract lock-in": "Locked by contracts",
+    "Capture probability": "Not won in negotiation",
+    "Defensible price harmonisation (lever 1)": "Price savings that hold up",
+    "+ Volume consolidation (lever 2)": "+ Buying in bulk",
+    "Defensible run-rate saving": "Saving that holds up, each year",
+}
+_RAW_LABELS = {plain: raw for raw, plain in PLAIN_LABELS.items()}
+
+
+def plain_label(label: str) -> str:
+    """A bridge bar's label in plain words (unchanged when it has no plain form)."""
+    return PLAIN_LABELS.get(label, label)
+
+
 def step_reason(label: str) -> str:
-    """The plain reason for a bridge bar, or an empty string for an unknown label."""
-    return STEP_REASONS.get(label, "")
+    """The plain reason for a bridge bar (by engine or plain label); empty when unknown."""
+    return STEP_REASONS.get(label) or STEP_REASONS.get(_RAW_LABELS.get(label, ""), "")
 
 
 def page_link(module: str, label: str, icon: str, *, primary: bool = False) -> None:
@@ -220,7 +246,7 @@ EXPLORE: tuple[ExploreCard, ...] = (
     ),
     ExploreCard(
         "synergies",
-        "Synergies",
+        "Savings",
         "savings",
         "Which items save the most, and what did we refuse to count?",
         "Open the savings",

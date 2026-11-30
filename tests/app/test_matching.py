@@ -16,7 +16,7 @@ from tieout.results import Results
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 PAGE = ROOT / "app" / "screens" / "matching.py"
-VIEW_LABELS = {"clean": "Clean team", "masked": "Integration office"}
+VIEW_LABELS = {"clean": "Show supplier names and prices", "masked": "Hide confidential details"}
 
 
 def _script(view_label: str, root: str) -> None:
@@ -58,7 +58,7 @@ def _texts(at: AppTest) -> list[str]:
 
 def _range(at: AppTest) -> str:
     text = "\n".join(_texts(at))
-    found = re.search(r"Defensible run-rate saving: </span><strong>([^<]+)</strong>", text)
+    found = re.search(r"Saving that holds up, each year: </span><strong>([^<]+)</strong>", text)
     assert found, "header range not found"
     return found.group(1)
 
@@ -85,7 +85,7 @@ def test_matching_renders_in_the_clean_team_view() -> None:
 
 def _now_line(at: AppTest) -> str:
     text = "\n".join(_texts(at))
-    found = re.search(r"Defensible run-rate saving now: (.*?)\. It updates", text)
+    found = re.search(r"Saving that holds up, each year, now: (.*?)\. It updates", text)
     assert found, "the running figure is missing"
     return found.group(1)
 
@@ -103,7 +103,7 @@ def test_approving_items_moves_the_headline_and_undo_restores_it() -> None:
             break
         at.button(key="mt_approve").click().run()
     assert _now_line(at) != before
-    assert "Defensible run-rate saving: " in "\n".join(_texts(at))  # the header, same run
+    assert "Saving that holds up, each year: " in "\n".join(_texts(at))  # the header, same run
     while len(_decisions(at)):
         at.button(key="mt_undo").click().run()
     assert _now_line(at) == before

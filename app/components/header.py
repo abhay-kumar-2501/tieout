@@ -2,8 +2,8 @@
 
 Scenario name (the sample merger's label in demo mode), the view-mode control, the
 current headline range (so every change shows its effect) and, in demo mode, the
-illustrative-data tag. Every session opens on a random sample merger, so the header
-names it ("You're looking at") and offers the others beside it.
+demo tag. Every session opens on the demo merger, the same sample the landing page
+opens on, so the header names it ("You're looking at") and offers the others beside it.
 """
 
 from __future__ import annotations
@@ -13,26 +13,26 @@ import streamlit as st
 from components import state
 from components.explain import GLOSSARY
 from components.style import esc
-from tieout import theme as t
 from tieout.views import headline
 
 VIEW_LABELS = tuple(state.VIEW_MODES)
 _LAST_VIEW = "_to_last_view"
 _SCENARIO_NAMES = {"demo": "Demo merger"}
 _BANNERS = {
-    "clean": "Clean-team view: full detail, including vendor names and unit prices.",
+    "clean": "Showing everything, including supplier names and unit prices.",
     "masked": (
-        "Integration-office view: vendors appear as codes, unit prices and item detail are "
-        "hidden, and results are shown by category. This is a presentation mode, "
-        "not a security control."
+        "Supplier names, unit prices and item detail are hidden: suppliers appear as codes "
+        "and results are shown by category. This is a presentation mode, not a security "
+        "control."
     ),
 }
 #: The same, short enough for two lines on a phone.
 _BANNERS_SHORT = {
-    "clean": "Full detail, including vendor names and unit prices.",
-    "masked": "Vendor codes, no prices or item detail. A presentation, not a security control.",
+    "clean": "Showing supplier names and unit prices.",
+    "masked": "Supplier codes, no prices or item detail. A presentation, not a security control.",
 }
-_TAG_SHORT = "Synthetic data"
+_TAG = "Demo with made-up companies"
+_TAG_SHORT = "Made-up data"
 
 
 def _wide_or_phone(wide: str, phone: str) -> str:
@@ -76,12 +76,18 @@ def render_sample_switch(key: str) -> None:
                 st.rerun()
 
 
-def render_header() -> None:
+def normalize_view() -> None:
+    """Keep a view mode selected: clicking the chosen option again clears it, so restore it."""
     chosen = st.session_state.get(state.VIEW_KEY)
     if chosen in VIEW_LABELS:
         st.session_state[_LAST_VIEW] = chosen
     else:  # first run, or the selected option was clicked again (which clears it)
         st.session_state[state.VIEW_KEY] = st.session_state.get(_LAST_VIEW, VIEW_LABELS[0])
+
+
+def render_header(*, show_answer: bool = True) -> None:
+    """The control strip. The Overview draws it below its own headline (``show_answer=False``)."""
+    normalize_view()
     results = state.current_results()
     mode = state.view()
     top = headline(results, mode)
@@ -117,19 +123,18 @@ def render_header() -> None:
                 width="content",
                 key="to_header_answer",
             ):
-                st.markdown(
-                    '<span class="to-range"><span class="to-muted">'
-                    + _wide_or_phone("Defensible run-rate saving: ", "Defensible: ")
-                    + f"</span><strong>{esc(top['range_text'])}</strong> a year</span>",
-                    unsafe_allow_html=True,
-                    width="content",
-                    help=GLOSSARY["Run-rate saving"] + " " + GLOSSARY["Defensible saving"],
-                )
+                if show_answer:
+                    st.markdown(
+                        '<span class="to-range"><span class="to-muted">'
+                        + _wide_or_phone("Saving that holds up, each year: ", "Holds up: ")
+                        + f"</span><strong>{esc(top['range_text'])}</strong> a year</span>",
+                        unsafe_allow_html=True,
+                        width="content",
+                        help=GLOSSARY["Saved every year"] + " " + GLOSSARY["Saving that holds up"],
+                    )
                 if state.is_demo():
                     st.markdown(
-                        '<span class="to-tag">'
-                        + _wide_or_phone(esc(t.ILLUSTRATIVE_LABEL), _TAG_SHORT)
-                        + "</span>",
+                        '<span class="to-tag">' + _wide_or_phone(esc(_TAG), _TAG_SHORT) + "</span>",
                         unsafe_allow_html=True,
                         width="content",
                     )

@@ -69,7 +69,7 @@ TUNING_SEEDS_USED = {1, 2, 3}
 
 
 def label(title: str, spend: float) -> str:
-    return f"{title}, ${spend / 1e6:,.0f}M combined spend"
+    return f"{title}, ${spend / 1e6:,.0f}M a year in combined purchases"
 
 
 def build_sample(sample: dict[str, Any]) -> dict[str, float | None]:

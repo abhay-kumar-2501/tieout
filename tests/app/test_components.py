@@ -11,7 +11,7 @@ def _working_script() -> None:
     from components.trace import show_working
 
     if st.session_state.get("masked"):
-        st.session_state["view_mode"] = "Integration office"
+        st.session_state["view_mode"] = "Hide confidential details"
     show_working("recurring.base", "the run-rate saving", key="t")
     show_working("lever1.bridge.step_1", "unit-of-measure errors", key="s")
 

@@ -106,6 +106,8 @@ button { font: inherit; color: inherit; }
 .button.ghost:hover { background: var(--teal-tint); border-color: var(--teal); color: var(--teal-dark); }
 .button.ghost:hover .i { transform: translateY(2px); }
 .button.is-disabled, .button.is-disabled:hover { background: transparent; color: var(--muted); border: 1px dashed var(--control); cursor: default; transform: none; box-shadow: none; }
+.name-note { font-size: var(--text-small); color: var(--muted); max-width: 34em; margin: -14px 0 24px; }
+.wake-note { font-size: var(--text-small); color: var(--muted); max-width: 34em; margin: -6px 0 12px; }
 .fineprint { font-size: var(--text-small); color: var(--muted); max-width: 34em; margin: 0; }
 
 /* --------------------------------------------------------------- Hero */
@@ -472,8 +474,9 @@ td.strong { font-weight: 600; color: var(--teal-dark); }
   .tag { margin-left: auto; }
 }
 @media (max-width: 1080px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "shrink" "body"; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "body" "shrink"; }
   .hero-intro, .hero-body { max-width: 44em; }
+  .hero-body { margin-bottom: 8px; }
   .shrink { margin: 8px 0 32px; }
   .shrink { max-width: 46em; }
   /* The bridge becomes a list of rows; the explanation opens under the chosen row. */
@@ -519,7 +522,7 @@ td.strong { font-weight: 600; color: var(--teal-dark); }
 }
 @media (max-width: 560px) {
   .header-bar { min-height: 58px; gap: 10px; }
-  .tag { padding: 5px 10px; }
+  .tag { padding: 5px 10px; white-space: normal; line-height: 1.2; }
   .actions .button { flex: 1 1 100%; }
   .chip-button { width: 100%; justify-content: center; }
   .tabs [role="tab"] { flex: 1 1 100%; }

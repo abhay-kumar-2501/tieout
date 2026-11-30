@@ -282,7 +282,7 @@ screen_intro(
     "Buying more from fewer suppliers saves money but can leave the business depending on "
     "one of them. Move the caps to see how much saving you give up to stay safe, which "
     "opportunities come first, and when the savings arrive.",
-    ("Concentration cap", "Concentration index", "Sole source", "Run-rate saving",
+    ("Concentration cap", "Concentration index", "Sole source", "Saved every year",
      "One-time cash release"),
     key="risk",
 )  # fmt: skip

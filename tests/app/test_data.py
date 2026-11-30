@@ -14,7 +14,7 @@ from tieout.views import data_quality_summary, spend_pareto
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 DATA = ROOT / "app" / "screens" / "data.py"
-VIEW_LABELS = {"clean": "Clean team", "masked": "Integration office"}
+VIEW_LABELS = {"clean": "Show supplier names and prices", "masked": "Hide confidential details"}
 
 
 def _open(view: str = "clean") -> AppTest:

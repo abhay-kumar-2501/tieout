@@ -63,14 +63,12 @@ def test_samples_come_from_the_manifest() -> None:
     assert found[0].results_dir == state.DEMO_DIR
 
 
-def test_a_new_session_picks_a_random_sample(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_new_session_opens_on_the_demo_sample(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The same merger the landing page opens on, so both front doors tell one story."""
     monkeypatch.delenv("TIEOUT_SAMPLE")
-    seen = set()
-    for _ in range(12):
+    for _ in range(4):
         out = _state().session_state["out"]
-        assert out["sample"] in IDS and out["is_demo"]
-        seen.add(out["sample"])
-    assert len(seen) > 1  # 12 draws from 4 all landing on one sample: about 1 in 2 million
+        assert out["sample"] == IDS[0] and out["is_demo"]
 
 
 @pytest.mark.parametrize("sample_id", IDS)

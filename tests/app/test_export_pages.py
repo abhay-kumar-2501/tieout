@@ -16,7 +16,7 @@ from tieout.views import CANNOT_SEE
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 PAGES = ROOT / "app" / "screens"
-VIEW_LABELS = {"clean": "Clean team", "masked": "Integration office"}
+VIEW_LABELS = {"clean": "Show supplier names and prices", "masked": "Hide confidential details"}
 FILES = "_to_exports"
 
 
@@ -50,7 +50,7 @@ def test_method_and_limits_renders(view: str) -> None:
     text = _text(at)
     for line in CANNOT_SEE:
         assert line in text
-    assert "Illustrative — synthetic data" in text
+    assert "Demo with made-up companies" in text
     assert "Naive baseline" in str([f.value.columns.tolist() for f in at.dataframe])
     for word in ("tier A", "Price harmonisation", "Volume consolidation", "Payment terms"):
         assert word in text

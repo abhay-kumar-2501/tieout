@@ -6,7 +6,7 @@ Tie-Out sizes the procurement savings of a merger from the two companies' purcha
 
 **Live:** [app](https://tie-out.streamlit.app/) · [landing page](https://abhay-kumar-2501.github.io/tieout/)
 
-On the demo data (a synthetic merger of about 60,000 purchasing lines and $522M of in-scope spend) the naive figure is $32M and the defensible run-rate saving is $6–13M. The landing page and the app open on one of four [sample mergers](#sample-mergers) at random.
+On the demo data (a synthetic merger of about 60,000 purchasing lines and $522M of in-scope spend) the naive figure is $32M and the defensible run-rate saving is $6–13M. The landing page and the app both open on this first of four [sample mergers](#sample-mergers); the others are one click away.
 
 ![Bridge from the naive savings figure of $32M to the defensible run-rate saving of $6–13M](site/assets/bridge.png)
 
@@ -46,12 +46,12 @@ Four synthetic mergers, each a full engine run on its own generated data. The fi
 
 | Sample | Seed, profile, scale | Naive figure | Defensible run-rate saving |
 | --- | --- | --- | --- |
-| Two mid-size manufacturers, $522M combined spend | 4, default, 1.0 | $32M | $6–13M |
-| Small bolt-on acquisition, $232M combined spend | 5, bolt_on, 0.6 | $6.3M | $1.9–3.7M |
-| Merger with messy master data, $263M combined spend | 6, messy, 0.5 | $24M | $2.8–5.8M |
-| Two firms with overlapping suppliers, $312M combined spend | 7, high_overlap, 0.6 | $19M | $3.6–7.0M |
+| Two mid-size manufacturers, $522M a year in combined purchases | 4, default, 1.0 | $32M | $6–13M |
+| Small bolt-on acquisition, $232M a year in combined purchases | 5, bolt_on, 0.6 | $6.3M | $1.9–3.7M |
+| Merger with messy master data, $263M a year in combined purchases | 6, messy, 0.5 | $24M | $2.8–5.8M |
+| Two firms with overlapping suppliers, $312M a year in combined purchases | 7, high_overlap, 0.6 | $19M | $3.6–7.0M |
 
-The list is `data/samples.json`. The app starts a new session on a random sample (set `TIEOUT_SAMPLE=<id>` to pin one) and switches sample on the Data screen.
+The list is `data/samples.json`. The app starts a new session on the first sample, the demo (set `TIEOUT_SAMPLE=<id>` to start on another) and switches sample on the Data screen.
 
 ## Sample outputs
 

@@ -14,27 +14,21 @@ import math
 
 import streamlit as st
 from components import state
-from components.bridge import render_bar_detail, render_bridge
+from components.bridge import plain_bridge, render_bar_detail, render_bridge
 from components.explain import (
     glossary_popover,
     page_link,
     render_explore,
     step_reason,
 )
+from components.header import normalize_view, render_header
 from components.style import esc, icon_badge
 from components.trace import show_working
 
-from tieout.views import bridge, confidence_strip, money, overview_figures, worth_a_look
+from tieout.views import confidence_strip, money, overview_figures, worth_a_look
 from tieout.views import headline as headline_view
 
-_TERMS = (
-    "Naive figure",
-    "Defensible saving",
-    "Run-rate saving",
-    "Lever",
-    "Tier A, B, C",
-    "Clean team and integration office",
-)
+_TERMS = ("Quick estimate", "Saving that holds up", "Saved every year")
 _PLAIN_TITLES = {
     "run_rate": ("Saved every year", "event_repeat"),
     "cash": ("Cash freed, once", "payments"),
@@ -113,14 +107,10 @@ def render_hero(results, mode: str) -> dict:
                 "they save by buying together is inflated: the same supplier is spelled two "
                 "ways, a box of 12 is compared with a single piece, some prices cannot be "
                 "checked. Tie-Out matches the records carefully, takes out the savings that "
-                "are not real, and shows where every remaining dollar comes from.</div>",
+                "do not hold up, and shows where every remaining dollar comes from.</div>",
                 unsafe_allow_html=True,
             )
-            with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-                render_tour_hook()
-                page_link("method_limits", "How it works", ":material/menu_book:")
-                glossary_popover(_TERMS, key="glossary_overview")
-                show_working(top["figure_id"], "the defensible run-rate saving", key="ov_headline")
+            render_tour_hook()
         with picture:
             _compare_card(top)
     return top
@@ -132,9 +122,10 @@ def _figure(figure: dict, key: str) -> None:
     st.markdown(
         f":material/{icon}: **{esc(title)}**",
     )
+    label = "" if figure["label"] == title else figure["label"]
     st.markdown(
         f'<div class="to-figure-value">{esc(value)}</div>'
-        f'<div class="to-figure-label">{esc(figure["label"])}</div>'
+        f'<div class="to-figure-label">{esc(label)}</div>'
         f'<div class="to-caption">{esc(figure["explanation"])}</div>',
         unsafe_allow_html=True,
     )
@@ -154,7 +145,7 @@ def render_figures(results, mode: str) -> None:
                 _figure(figure, key)
         st.markdown(
             '<div class="to-caption">Only the first figure recurs. One-time amounts are '
-            "never added to the run-rate saving.</div>",
+            "never added to the yearly saving.</div>",
             unsafe_allow_html=True,
         )
 
@@ -180,17 +171,17 @@ def render_story(results, mode: str, top: dict) -> None:
     gone = money(max(top["naive"] - top["base"], 0.0))
     st.markdown(
         f'<div class="to-section">Where did the other {esc(gone)} go?</div>'
-        '<div class="to-muted">Each bar is one check that takes out savings that are not '
-        "real. Hover a bar for the reason, or click it to see every item it removed.</div>",
+        '<div class="to-muted">Each bar is one check that takes out savings that do not '
+        "hold up. Hover a bar for the reason, or click it to see every item it removed.</div>",
         unsafe_allow_html=True,
     )
     bar = render_bridge("ov_bridge")
     if bar is not None:
         render_bar_detail(bar, "ov_bar")
-    st.markdown(_steps_html(bridge(results, mode)), unsafe_allow_html=True)
+    st.markdown(_steps_html(plain_bridge(results, mode)), unsafe_allow_html=True)
     page_link(
         "synergies",
-        "Why is it so much smaller than the naive figure? See every item each step removed",
+        "Why is it so much smaller than the quick estimate? See every item each step removed",
         ":material/arrow_forward:",
     )
 
@@ -203,12 +194,11 @@ def render_confidence(results, mode: str) -> None:
         st.markdown(":material/verified: **How sure are we?**")
         st.markdown(
             f'<div class="to-body">{a:.0%} of the price savings rest on matches that are '
-            "certain or approved by a person (tier A); the other "
-            f"{b:.0%} on strong automatic matches (tier B). Possible matches (tier C) are "
-            "never counted.</div>"
+            "certain or approved by a person; the other "
+            f"{b:.0%} on strong automatic matches. Possible matches are never counted.</div>"
             '<div class="to-stack" role="img" aria-label="Share of price savings by tier">'
-            f'<div class="to-stack-a" style="width:{a * 100:.1f}%">A</div>'
-            f'<div class="to-stack-b" style="width:{b * 100:.1f}%">B</div></div>'
+            f'<div class="to-stack-a" style="width:{a * 100:.1f}%">Certain</div>'
+            f'<div class="to-stack-b" style="width:{b * 100:.1f}%">Strong</div></div>'
             f'<div class="to-caption">A further {esc(money(strip["pending_review"]))} could '
             "be added once a person checks the uncertain matches.</div>",
             unsafe_allow_html=True,
@@ -249,10 +239,12 @@ def _tour_card() -> None:
     render_tour_hook(key="tour_open_card", primary=False)
 
 
+normalize_view()
 results = state.current_results()
 mode = state.view()
 
 top = render_hero(results, mode)
+render_header(show_answer=False)  # the controls come after the answer
 render_figures(results, mode)
 render_story(results, mode, top)
 
@@ -262,6 +254,9 @@ with left:
 with right:
     render_findings(results, mode)
 
+with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+    glossary_popover(_TERMS, key="glossary_overview")
+    show_working(top["figure_id"], "the saving that holds up each year", key="ov_headline")
 st.markdown(
     '<div class="to-section">Explore on your own</div>'
     '<div class="to-muted">Each screen answers one question. Start with whichever '

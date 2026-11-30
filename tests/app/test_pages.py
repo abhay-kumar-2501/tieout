@@ -20,7 +20,7 @@ from tieout.results import Results
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 PAGES = ROOT / "app" / "screens"
-VIEW_LABELS = {"clean": "Clean team", "masked": "Integration office"}
+VIEW_LABELS = {"clean": "Show supplier names and prices", "masked": "Hide confidential details"}
 
 
 def _open(page: str, view: str = "clean") -> AppTest:
@@ -72,10 +72,10 @@ def test_overview_answers_first(demo: Results) -> None:
     text = "\n".join(_texts(at))
     assert "These two companies can defend" in text and "$6–13M a year" in text
     assert "Not the $32M a quick estimate suggests." in text
-    assert "Run-rate P&L saving" in text and "One-time cash release" in text
-    assert "never added to the run-rate saving" in text
+    assert "Saved every year" in text and "One-time cash release" in text
+    assert "never added to the yearly saving" in text
     assert any(
-        p.label.startswith("Why is it so much smaller than the naive figure?")
+        p.label.startswith("Why is it so much smaller than the quick estimate?")
         for p in at.get("page_link")
     )
     assert not at.get("spinner")
@@ -101,7 +101,7 @@ def test_masked_show_working_stops_at_category_level() -> None:
 def test_overview_bridge_bar_opens_its_refused_list() -> None:
     at = _select_bar(_open("overview"), "ov_bridge", 1)
     text = "\n".join(_texts(at))
-    assert "Unit-of-measure errors" in text and "175 of 175 rows" in text
+    assert "Unit mix-ups" in text and "175 of 175 rows" in text
 
 
 def _overview_after_change(page: str) -> None:
@@ -147,11 +147,11 @@ def test_view_switch_in_the_header() -> None:
     again (which clears a segmented control) keeps the last view."""
     at = AppTest.from_function(_header_script, default_timeout=60).run()
     text = "\n".join(_texts(at))
-    assert "VIEW=clean" in text and "Clean-team view" in text
-    assert "Two mid-size manufacturers, $522M combined spend" in text
-    assert "Illustrative — synthetic data" in text
-    assert "Defensible run-rate saving: " in text and "$6–13M" in text
-    at.get("button_group")[0].set_value("Integration office").run()
+    assert "VIEW=clean" in text and "Showing everything" in text
+    assert "Two mid-size manufacturers, $522M a year in combined purchases" in text
+    assert "Demo with made-up companies" in text
+    assert "Saving that holds up, each year: " in text and "$6–13M" in text
+    at.get("button_group")[0].set_value("Hide confidential details").run()
     text = "\n".join(_texts(at))
     assert "VIEW=masked" in text and "not a security control" in text
     at.get("button_group")[0].set_value(None).run()
@@ -208,7 +208,9 @@ def test_masked_view_shows_no_vendor_name_unit_price_or_item(page: str, demo: Re
     texts += _texts(at)
     text = "\n".join(texts)
     if page == "overview":
-        assert "Integration-office view" in text  # the header ran too
+        assert (
+            "Supplier names, unit prices and item detail are hidden" in text
+        )  # the header ran too
 
     names = set(demo.vendor_map["vendor_name"].dropna()) | set(
         demo.vendor_parents["parent_name"].dropna()

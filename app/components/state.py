@@ -5,8 +5,9 @@ through these functions and never touches ``st.session_state`` keys directly.
 
 - The committed sample mergers (``data/samples.json``; the first is the held-out
   demo seed) are each loaded once per server (``st.cache_resource``, shared across
-  visitors because they are public). A new session starts on a random sample, or
-  on the one named by the ``TIEOUT_SAMPLE`` environment variable. Uploaded results live in
+  visitors because they are public). A new session starts on the first sample (the
+  held-out demo seed, the same one the landing page opens on), or on the one named by
+  the ``TIEOUT_SAMPLE`` environment variable. Uploaded results live in
   ``st.session_state`` only and are never cached across sessions or written to
   disk (PRD 9.3).
 - ``current_results()`` applies this session's review decisions
@@ -21,7 +22,6 @@ from __future__ import annotations
 import copy
 import json
 import os
-import random
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
@@ -65,11 +65,11 @@ __all__ = [
 ROOT = Path(__file__).resolve().parents[2]
 DEMO_DIR = ROOT / "data" / "demo" / "results"
 SAMPLES_FILE = ROOT / "data" / "samples.json"
-#: Names the sample a new session starts on (default: a random one).
+#: Names the sample a new session starts on (default: the first, the demo seed).
 SAMPLE_ENV = "TIEOUT_SAMPLE"
 
 #: Header control labels -> view mode passed to every view function (PRD 6.9).
-VIEW_MODES = {"Clean team": "clean", "Integration office": "masked"}
+VIEW_MODES = {"Show supplier names and prices": "clean", "Hide confidential details": "masked"}
 VIEW_KEY = "view_mode"
 
 _SAMPLE = "_to_sample"  # id of the sample merger shown while no upload is in force
@@ -116,7 +116,7 @@ def sample() -> Sample:
     if chosen not in by_id:
         chosen = os.environ.get(SAMPLE_ENV, "")
         if chosen not in by_id:
-            chosen = random.choice(list(by_id))
+            chosen = next(iter(by_id))
         st.session_state[_SAMPLE] = chosen
     return by_id[chosen]
 

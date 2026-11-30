@@ -1,4 +1,4 @@
-"""Synergies (PRD 6.3, 6.8, 5.2): where does the saving come from, and what did we refuse?
+"""Savings (PRD 6.3, 6.8, 5.2): where does the saving come from, and what did we refuse?
 
 The bridge is the main chart; each removal step opens the list of what it
 refused to count. Below, the spend waterfall (recurring only) and, in the
@@ -10,7 +10,7 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 from components import state
-from components.bridge import render_bar_detail, render_bridge, render_refused
+from components.bridge import plain_bridge, render_bar_detail, render_bridge, render_refused
 from components.explain import screen_intro
 from components.page import next_question, page_question, section, unavailable
 from components.plotting import (
@@ -26,7 +26,6 @@ from components.trace import render_trace
 from tieout import theme as t
 from tieout.views import (
     Unavailable,
-    bridge,
     confidence_strip,
     lever1_items,
     money,
@@ -52,7 +51,7 @@ def _headline(frame: pd.DataFrame) -> str:
     )
     if not steps.empty and steps["amount"].min() < 0:
         largest = steps.loc[steps["amount"].idxmin()]
-        text += f"; {largest['label'].lower()} removed most of the naive figure"
+        text += f"; {largest['label'].lower()} removed most of the quick estimate"
     return text + "."
 
 
@@ -140,20 +139,20 @@ def _dispersion(results, mode: str) -> None:
 
 results = state.current_results()
 mode = state.view()
-frame = bridge(results, mode)
+frame = plain_bridge(results, mode)
 
 page_question("Where does the saving come from, and what did we refuse to count?")
 screen_intro(
     "Where the saving comes from, and every dollar we refused to count. Click a bar to see "
     "the items behind it, then an item to see the original rows from both companies side "
     "by side.",
-    ("Naive figure", "Lever", "Price harmonisation", "Volume consolidation", "Run-rate saving",
+    ("Quick estimate", "Lever", "Price harmonisation", "Volume consolidation", "Saved every year",
      "Benchmark price", "Capture probability"),
     key="synergies",
 )  # fmt: skip
 headline(_headline(frame))
 
-section("From the naive figure to the defensible range")
+section("From the quick estimate to the range that holds up")
 bar = render_bridge("syn_bridge")
 selection = None if bar is None else (bar["step"], bar["kind"])
 if selection != st.session_state.get(_SEEN):  # a new selection drives the list below
@@ -165,7 +164,7 @@ if bar is not None and bar["kind"] != "decrease":
 
 section(
     "What we refused to count",
-    "Each step of the bridge removes dollars a plain best-of-both formula would have claimed.",
+    "Each step of the bridge removes dollars the quick estimate would have claimed.",
 )
 steps = frame[frame["kind"] == "decrease"]
 names = {

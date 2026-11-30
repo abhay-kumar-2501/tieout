@@ -119,7 +119,7 @@ screen_intro(
     "price gap a negotiation will win. Change one and watch the answer move; save a "
     "what-if as a scenario to compare it with others.",
     ("Capture probability", "Concentration cap", "Tornado chart", "Scenario",
-     "Run-rate saving"),
+     "Saved every year"),
     key="assumptions",
 )  # fmt: skip
 

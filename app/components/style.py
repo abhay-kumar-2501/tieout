@@ -442,6 +442,12 @@ h1, h2, h3, h4 {{ color: {t.INK}; font-weight: 600; }}
     .to-phone-only {{ display: inline; }}
     .st-key-to_header {{ padding: {t.SPACING[0] + 4}px {t.SPACING[1]}px !important; }}
     .st-key-to_header .to-eyebrow {{ display: none; }}
+    /* The two view options wrap onto two lines instead of running off the edge. */
+    .st-key-to_header_view [data-testid="stButtonGroup"] > div:has(button) {{
+        flex-wrap: wrap;
+        overflow: visible;
+        row-gap: 4px;
+    }}
     .st-key-to_header_row {{ row-gap: 4px !important; }}
     .st-key-to_header_name {{
         flex-wrap: nowrap !important;

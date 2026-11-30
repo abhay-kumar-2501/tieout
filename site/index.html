@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tie-Out: which merger savings are real</title>
-<meta name="description" content="When two companies merge, the quick estimate of what they will save by buying together is almost always too big. Tie-Out matches both companies' purchase records and keeps only the savings that hold up, each one traceable to its source rows. Synthetic demo data.">
+<meta name="description" content="When two companies merge, they expect to save by buying supplies together, and that first estimate is usually far too high. Tie-Out goes through both companies' purchase records and shows how much of the saving holds up, each dollar traceable to its source rows. Demo with made-up companies.">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F6E63'/%3E%3Cpath d='M8 11h16M16 11v13' stroke='%23FAF8F4' stroke-width='3.2' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -39,7 +39,7 @@
       <a href="#get">What you get</a>
       <a href="#hood">Under the hood</a>
     </nav>
-    <span class="tag"><span class="tag-dot" aria-hidden="true"></span>Illustrative: synthetic data</span>
+    <span class="tag"><span class="tag-dot" aria-hidden="true"></span>Demo with made-up companies</span>
   </div>
 </header>
 
@@ -53,11 +53,13 @@
         <h1 id="pitch">Mergers promise savings. <span class="h1-accent"><span class="nowrap">Tie-Out</span> shows which ones are real.</span></h1>
       </div>
       <div class="hero-body">
-        <p class="lede">When two companies combine, they can buy their supplies together and pay less. The quick estimate of that saving is almost always too big. Tie-Out checks it against both companies&rsquo; purchase records and keeps only what holds up.</p>
+        <p class="lede">When two companies merge, they expect to save by buying supplies together. That first estimate is usually far too high. Tie-Out goes through both companies&rsquo; purchase records and shows how much of the saving actually holds up.</p>
+        <p class="name-note">A &ldquo;tie-out&rdquo; is the accountant&rsquo;s check that two sets of records agree. That is what this does, line by line.</p>
         <div class="actions">
           <a id="demo-button" class="button" href="#">Try the live demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a id="workbook-button" class="button ghost" href="assets/tieout_workbook.xlsx" data-asset="workbook" download><svg class="i" aria-hidden="true"><use href="#i-down"/></svg> Download the workbook</a>
         </div>
+        <p class="wake-note js-only">The demo can take up to a minute to wake up.</p>
         <p class="fineprint">Open source. Every number below comes from a sample run of the tool on made-up companies.</p>
       </div>
 
@@ -69,7 +71,7 @@
         </div>
 
         <div class="fig-row before">
-          <p class="fig-label">The quick estimate
+          <p class="fig-label">Quick first estimate
             <span class="term-wrap"><button type="button" class="term" aria-describedby="tip-quick">what&rsquo;s that?</button><span class="tip" role="tooltip" id="tip-quick">Pay the lower of the two companies&rsquo; prices on everything they both seem to buy, and add up the difference. Simple, fast, and too generous.</span></span>
           </p>
           <p class="fig fig-naive"><s class="strike"><span data-bind="naive">…</span></s> <span class="fig-unit">a year</span></p>
@@ -86,7 +88,7 @@
         </ul>
 
         <div class="fig-row after">
-          <p class="fig-label">What holds up, every year</p>
+          <p class="fig-label">What holds up each year</p>
           <p class="fig fig-range"><span data-bind="range">…</span></p>
         </div>
         <p class="shrink-foot js-only"><a href="#money">See why <strong data-bind="gone-share">most</strong> of the quick estimate doesn&rsquo;t hold up <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a></p>
@@ -313,7 +315,7 @@
           <summary>The seven bridge steps, precisely</summary>
           <div class="more-body">
             <dl class="defs">
-              <dt>The naive figure</dt><dd>For every matched item (including review-only matches), each buying group&rsquo;s price minus the lowest price paid anywhere, times its yearly quantity, at recorded pack units and counting gaps inside one company.</dd>
+              <dt>The quick estimate (the naive figure)</dt><dd>For every matched item (including review-only matches), each buying group&rsquo;s price minus the lowest price paid anywhere, times its yearly quantity, at recorded pack units and counting gaps inside one company.</dd>
               <dt>1. Unit-of-measure errors</dt><dd>Suspected unit errors and pack units that cannot be converted.</dd>
               <dt>2. Unverified matches</dt><dd>Tier C pairs, moved to &ldquo;upside pending review&rdquo;.</dd>
               <dt>3. Spot-price benchmark</dt><dd>The difference between the absolute minimum price and the benchmark price paid on at least a tenth of the volume over three or more lines.</dd>
@@ -370,7 +372,7 @@
   <div class="wrap foot">
     <div class="foot-brand">
       <span class="brand-name">Tie-Out</span>
-      <span class="caption">Merger savings you can defend, line by line. Illustrative: synthetic data.</span>
+      <span class="caption">Merger savings you can defend, line by line. Demo with made-up companies.</span>
     </div>
     <nav class="foot-links" aria-label="Project">
       <a href="https://github.com/abhay-kumar-2501/tieout">Source repository</a>

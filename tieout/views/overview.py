@@ -143,11 +143,12 @@ def overview_figures(results: Results, view: str | None = None) -> list[dict[str
     totals = results.totals
     run_rate = _figure(
         "run_rate",
-        "Run-rate P&L saving",
+        "Saved every year",
         "recurring",
         totals["recurring"],
         "recurring.base",
-        "Price harmonisation plus volume consolidation each year once implemented, low to high.",
+        "Better prices on items both companies buy, plus buying more from fewer suppliers, "
+        "each year once in place. Low to high.",
     )
     cash = _figure(
         "cash",
@@ -155,7 +156,7 @@ def overview_figures(results: Results, view: str | None = None) -> list[dict[str
         "one_time",
         totals["one_time"]["cash"],
         "one_time.cash.base",
-        "Working capital released once by harmonising payment terms; not a saving.",
+        "Cash freed once by paying suppliers on the same schedule. Useful, not a yearly saving.",
     )
     if not totals["checks"]["lever3_enabled"]:
         cash |= {"available": False, "explanation": str(totals["checks"]["lever3_message"])}
@@ -165,7 +166,7 @@ def overview_figures(results: Results, view: str | None = None) -> list[dict[str
         "one_time",
         totals["one_time"]["costs"],
         "one_time.costs.base",
-        "Qualifying and onboarding vendors that receive spend, plus 1% of the spend moved.",
+        "Signing up the suppliers that receive the extra business, plus 1% of the spend moved.",
     )
     return [run_rate, cash, cost]
 
@@ -428,7 +429,7 @@ def confidence_strip(results: Results, view: str | None = None) -> dict[str, Any
 def _largest_lever1(results: Results, view: str) -> dict[str, Any]:
     opps = results.opportunities
     lever1 = opps[(opps["lever"] == 1) & (opps["status"] == "in_range")]
-    card: dict[str, Any] = {"id": "largest_lever1", "title": "Largest price-harmonisation saving"}
+    card: dict[str, Any] = {"id": "largest_lever1", "title": "Biggest price saving"}
     if lever1.empty:
         return card | {"available": False, "text": "No price-harmonisation opportunity was found."}
     if view == MASKED:
@@ -462,7 +463,7 @@ _UNCONVERTED = "Unconverted pack units: the price is per pack on one side, not a
 
 def _largest_unit_trap(results: Results, view: str) -> dict[str, Any]:
     detail = results.bridge_detail
-    card: dict[str, Any] = {"id": "unit_trap", "title": "Largest unit trap removed"}
+    card: dict[str, Any] = {"id": "unit_trap", "title": "Biggest unit mix-up removed"}
     step1 = detail[detail["step"] == 1] if not detail.empty else detail
     if step1.empty:
         return card | {"available": False, "text": "No unit-of-measure problem was removed."}
@@ -485,7 +486,7 @@ def _largest_unit_trap(results: Results, view: str) -> dict[str, Any]:
         "subject": subject,
         "amount": amount,
         "message": message,
-        "text": f"{subject}: {message}. {thousands(amount)} of naive gap removed.",
+        "text": f"{subject}: {message}. {thousands(amount)} of the quick estimate removed.",
         "figure_id": figure,
         "measure": "raw_1",
     }
@@ -495,13 +496,16 @@ def _largest_forgone(results: Results, view: str) -> dict[str, Any]:
     risk = results.category_risk
     card: dict[str, Any] = {
         "id": "savings_forgone",
-        "title": "Largest saving given up for resilience",
+        "title": "Biggest saving held back for safety",
     }
     per_category = (
         risk.drop_duplicates("l2_code")[["l2_code", "savings_forgone"]] if not risk.empty else risk
     )
     if per_category.empty or float(per_category["savings_forgone"].max()) <= 0:
-        return card | {"available": False, "text": "No concentration cap limits consolidation."}
+        return card | {
+            "available": False,
+            "text": "Nothing is held back to avoid relying on one supplier.",
+        }
     labels = category_labels(results, view)
     grouped = (
         per_category.assign(category=[category_label(labels, c) for c in per_category["l2_code"]])
@@ -515,7 +519,10 @@ def _largest_forgone(results: Results, view: str) -> dict[str, Any]:
         "available": True,
         "subject": subject,
         "amount": amount,
-        "text": f"{subject}: the concentration cap gives up {thousands(amount)} a year.",
+        "text": (
+            f"{subject}: keeping any one supplier from getting too big gives up "
+            f"{thousands(amount)} a year."
+        ),
         "figure_id": f"L2:{codes[0]}" if len(codes) == 1 else "lever2.savings_forgone",
         "measure": "forgone",
     }

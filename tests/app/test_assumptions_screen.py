@@ -14,7 +14,7 @@ from tieout.results import Results
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 PAGE = ROOT / "app" / "screens" / "assumptions.py"
-VIEW_LABELS = {"clean": "Clean team", "masked": "Integration office"}
+VIEW_LABELS = {"clean": "Show supplier names and prices", "masked": "Hide confidential details"}
 
 
 def _open(view: str = "clean") -> AppTest:
@@ -41,7 +41,7 @@ def _texts(at: AppTest) -> list[str]:
 
 def _header(at: AppTest) -> str:
     """The header's range plus the exact base figure in force (the range is rounded)."""
-    shown = next(t for t in _texts(at) if "Defensible run-rate saving" in t)
+    shown = next(t for t in _texts(at) if "Saving that holds up, each year" in t)
     frame = _scenarios_frame(at)
     return (
         shown + frame[frame["Scenario"] == "Current assumptions"].iloc[0]["Recurring saving (base)"]
@@ -177,7 +177,7 @@ def test_tornado_lists_twelve_inputs_and_toggles_to_a_table() -> None:
 
 def test_masked_page_shows_no_vendor_name(demo: Results) -> None:
     text = "\n".join(_texts(_open("masked")))
-    assert "Integration-office view" in text
+    assert "Supplier names, unit prices and item detail are hidden" in text
     names = set(demo.vendor_map["vendor_name"].dropna()) | set(
         demo.vendor_parents["parent_name"].dropna()
     )

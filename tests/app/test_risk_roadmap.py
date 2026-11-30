@@ -15,7 +15,7 @@ from tieout.results import Results
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 PAGE = ROOT / "app" / "screens" / "risk_roadmap.py"
-VIEW_LABELS = {"clean": "Clean team", "masked": "Integration office"}
+VIEW_LABELS = {"clean": "Show supplier names and prices", "masked": "Hide confidential details"}
 
 
 def _open(view: str = "clean") -> AppTest:
@@ -72,14 +72,14 @@ def test_page_renders_in_both_views(view: str) -> None:
 def test_moving_the_cap_changes_forgone_and_header_headline() -> None:
     at = _open()
     before_forgone, before_headline = _forgone(at), _headline(at)
-    header_before = _first(at, "Defensible run-rate saving")
+    header_before = _first(at, "Saving that holds up, each year")
     start = time.perf_counter()
     at.slider(key="risk_cap_pct").set_value(50).run()
     elapsed = time.perf_counter() - start
     assert not at.exception, [e.message for e in at.exception]
     assert _forgone(at) != before_forgone
     assert _headline(at) != before_headline
-    assert _first(at, "Defensible run-rate saving") != header_before
+    assert _first(at, "Saving that holds up, each year") != header_before
     assert elapsed < 3.0, elapsed  # about a second; loose for a loaded test machine
 
 

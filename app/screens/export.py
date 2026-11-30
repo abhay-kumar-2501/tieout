@@ -18,13 +18,13 @@ from tieout.match.review import write_decisions_csv
 
 results = state.current_results()
 mode = state.view()
-label = "integration-office" if mode == "masked" else "clean-team"
+label = '"Hide confidential details"' if mode == "masked" else '"Show supplier names and prices"'
 
 page_question("Workbook and deck")
 screen_intro(
     "Take the analysis into a meeting: a spreadsheet that ties every figure back to source "
     "rows, a short slide deck, the charts as pictures, and your review decisions.",
-    ("Clean team and integration office", "Run-rate saving"),
+    ("Clean team and integration office", "Saved every year"),
     key="export",
 )
 headline("Take the analysis with you: every file ties to the figures on screen.")

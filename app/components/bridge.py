@@ -1,6 +1,6 @@
 """The bridge (signature moment 1, PRD 6.2): chart, table, caption and bar drill-down.
 
-Shared by Overview and Synergies. Selecting a removal step lists what it
+Shared by Overview and Savings. Selecting a removal step lists what it
 refused to count (``refused_items``); selecting a total opens its working.
 """
 
@@ -13,13 +13,20 @@ import pandas as pd
 import streamlit as st
 
 from components import state
-from components.explain import step_reason
+from components.explain import plain_label, step_reason
 from components.plotting import bridge_figure, chart_with_table, exact_money, selected_row
 from components.style import esc
 from components.trace import render_trace
 from tieout.views import bridge, money, money_range, refused_items, thousands
 
-__all__ = ["bridge_caption", "render_bar_detail", "render_bridge", "render_refused"]
+__all__ = ["bridge_caption", "plain_bridge", "render_bar_detail", "render_bridge", "render_refused"]
+
+
+def plain_bridge(results, mode: str) -> pd.DataFrame:
+    """The bridge frame with every bar named in plain words (the engine's names are kept
+    for the workbook and deck)."""
+    frame = bridge(results, mode)
+    return frame.assign(label=[plain_label(label) for label in frame["label"]])
 
 
 def _hover(frame: pd.DataFrame) -> list[str]:
@@ -48,8 +55,8 @@ def bridge_caption(frame: pd.DataFrame) -> str:
     steps = frame[frame["kind"] == "decrease"]
     final = frame.iloc[-1]
     sentence = (
-        f"The naive figure of {money(frame.iloc[0]['amount'])} falls to a defensible "
-        f"{money_range(final['low'], final['high'])} run-rate saving"
+        f"The quick estimate of {money(frame.iloc[0]['amount'])} falls to "
+        f"{money_range(final['low'], final['high'])} a year that holds up"
     )
     if not steps.empty:
         largest = steps.loc[steps["amount"].idxmin()]
@@ -61,7 +68,7 @@ def bridge_caption(frame: pd.DataFrame) -> str:
 
 def render_bridge(key: str, *, height: int = 440) -> Mapping[str, Any] | None:
     """The bridge chart with its table toggle and caption; returns the selected bar's row."""
-    frame = bridge(state.current_results(), state.view())
+    frame = plain_bridge(state.current_results(), state.view())
     fig = bridge_figure(frame, hover=_hover(frame), height=height)
     index = chart_with_table(fig, _table(frame), key, bridge_caption(frame), shape="main")
     if index is None or index >= len(frame):
@@ -91,9 +98,9 @@ def render_refused(step: int, key: str) -> None:
                 "Item": shown["item"],
                 "Category": shown["category"],
                 "Buying groups": shown["groups"],
-                "Naive gap": [thousands(v) for v in shown["naive_gap"]],
+                "Quick-estimate gap": [thousands(v) for v in shown["naive_gap"]],
                 "Removed": shown["text"],
-                "Why": shown["reason"],
+                "Why": [plain_label(str(r)) for r in shown["reason"]],
             }
         )
     event = st.dataframe(

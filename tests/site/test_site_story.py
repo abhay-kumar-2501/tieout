@@ -56,7 +56,7 @@ def test_motion_is_off_under_reduced_motion():
 
 def test_honesty_label_stays_on_the_page():
     html = _html()
-    assert html.count("Illustrative: synthetic data") >= 2
+    assert html.count("Demo with made-up companies") >= 2
     assert "All data is synthetic and illustrative." in html
 
 

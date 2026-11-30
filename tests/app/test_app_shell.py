@@ -10,13 +10,13 @@ ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "app" / "main.py"
 PAGE_PATHS = ["overview", "data", "matching", "synergies", "risk_roadmap", "assumptions",
               "export", "method_limits"]  # fmt: skip
-VIEW_LABELS = ["Clean team", "Integration office"]
+VIEW_LABELS = ["Show supplier names and prices", "Hide confidential details"]
 
 
 def test_app_renders():
     at = AppTest.from_file(str(MAIN), default_timeout=30).run()
     assert not at.exception
-    assert at.session_state["view_mode"] == "Clean team"
+    assert at.session_state["view_mode"] == "Show supplier names and prices"
 
 
 @pytest.mark.parametrize("view_label", VIEW_LABELS)

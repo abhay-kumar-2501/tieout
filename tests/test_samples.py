@@ -48,7 +48,9 @@ def test_extra_samples_use_new_seeds_and_distinct_profiles() -> None:
 @pytest.mark.parametrize("sample", SAMPLES, ids=IDS)
 def test_label_quotes_the_results_spend(sample: dict) -> None:
     spend = _results_json(sample)["meta"]["in_scope_spend"]["total"]
-    assert sample["label"] == f"{sample['title']}, ${spend / 1e6:,.0f}M combined spend"
+    assert (
+        sample["label"] == f"{sample['title']}, ${spend / 1e6:,.0f}M a year in combined purchases"
+    )
 
 
 @pytest.mark.parametrize("sample", SAMPLES, ids=IDS)

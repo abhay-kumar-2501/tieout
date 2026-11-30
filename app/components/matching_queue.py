@@ -343,7 +343,7 @@ def render_queue() -> None:
     )
     top = headline(results, mode)
     st.markdown(
-        f'<div class="to-caption">Defensible run-rate saving now: '
+        f'<div class="to-caption">Saving that holds up, each year, now: '
         f"base {esc(thousands(top['base']))}, "
         f"range {esc(thousands(top['low']))} to {esc(thousands(top['high']))}. "
         "It updates with every decision.</div>",
@@ -354,7 +354,7 @@ def render_queue() -> None:
             "Nothing left to review",
             f"{thousands(progress['dollars_cleared'])} of annual spend was cleared by "
             f"{progress['decided']:,} decisions.",
-            link_text="See what it is worth: Synergies",
+            link_text="See what it is worth: Savings",
             target_module="synergies",
             icon=":material/check_circle:",
         )

@@ -662,7 +662,7 @@
     var l1 = sample.lever1.defensible;
     var rows = [
       {
-        cls: "s-start is-total", name: "The quick estimate", title: "The quick estimate", val: money1(sample.naive),
+        cls: "s-start is-total", name: "Quick estimate", title: "Quick estimate", val: money1(sample.naive),
         from: 0, to: sample.naive, amount: sample.naive, tone: "",
         why: "Pay the lower of the two prices on everything both companies seem to buy, and add up the difference. This is where most merger plans start."
       }
@@ -690,7 +690,7 @@
       });
     }
     rows.push({
-      cls: "s-end is-total is-last", name: "Holds up, every year", title: "Defensible yearly saving", val: money1(r.base),
+      cls: "s-end is-total is-last", name: "Holds up each year", title: "Defensible yearly saving", val: money1(r.base),
       from: 0, to: r.base, amount: r.base, tone: "t-keep", range: true,
       why: "The number to put in front of a board: " + rangeText(r.low, r.high) + " a year, with " + money1(r.base) +
         " as the central case. Every dollar traces back to purchase lines."
@@ -916,9 +916,9 @@
     setAttr('img[data-asset="bridge"]', "src", sample.assets.bridge);
   }
 
-  // A random sample on every visit (or ?sample=<id>), then "Show another sample" walks
-  // through the rest in order, so every sample is seen before one repeats.
-  var start = Math.floor(Math.random() * samples.length);
+  // Every visit opens on the first sample (the same merger the live app opens on), or on
+  // ?sample=<id>; "Show another sample" then walks through the rest in order.
+  var start = 0;
   var asked = /[?&]sample=([\w-]+)/.exec(window.location.search);
   if (asked) {
     samples.forEach(function (s, i) {
