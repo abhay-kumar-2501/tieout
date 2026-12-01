@@ -93,7 +93,9 @@ class Sample:
 
 
 @st.cache_resource(show_spinner=False)
-def _load_samples(path: str) -> tuple[Sample, ...]:
+def _load_samples(path: str, stamp: int) -> tuple[Sample, ...]:
+    # ``stamp`` (the file's modification time) is part of the cache key, so a redeploy that
+    # edits the file is not served the old labels by a process that kept running.
     try:
         rows = json.loads(Path(path).read_text(encoding="utf-8"))["samples"]
         found = tuple(
@@ -106,7 +108,11 @@ def _load_samples(path: str) -> tuple[Sample, ...]:
 
 def samples() -> tuple[Sample, ...]:
     """The committed sample mergers, the held-out demo seed first."""
-    return _load_samples(str(SAMPLES_FILE))
+    try:
+        stamp = SAMPLES_FILE.stat().st_mtime_ns
+    except OSError:
+        stamp = 0
+    return _load_samples(str(SAMPLES_FILE), stamp)
 
 
 def sample() -> Sample:

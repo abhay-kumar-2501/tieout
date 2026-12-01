@@ -58,7 +58,7 @@ def _state(*ops: tuple[str, tuple]) -> AppTest:
 def test_samples_come_from_the_manifest() -> None:
     from components import state
 
-    found = state._load_samples(str(state.SAMPLES_FILE))
+    found = state._load_samples(str(state.SAMPLES_FILE), 0)
     assert [s.id for s in found] == IDS
     assert found[0].results_dir == state.DEMO_DIR
 
