@@ -226,6 +226,7 @@ h1, h2, h3, h4 {{ color: {t.INK}; font-weight: 600; }}
     padding: clamp({t.SPACING[1]}px, 3vw, {t.SPACING[4]}px);
     margin-top: {t.SPACING[0]}px;
 }}
+.to-hero-tag {{ margin-bottom: 8px; }}
 .to-hero-title {{
     font-family: '{t.FONT_SERIF}', Georgia, serif;
     font-weight: 600;

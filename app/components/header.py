@@ -35,6 +35,11 @@ _TAG = "Demo with made-up companies"
 _TAG_SHORT = "Made-up data"
 
 
+def demo_tag_html() -> str:
+    """The "Demo with made-up companies" tag as HTML (full text on wide windows)."""
+    return '<span class="to-tag">' + _wide_or_phone(esc(_TAG), _TAG_SHORT) + "</span>"
+
+
 def _wide_or_phone(wide: str, phone: str) -> str:
     """Both texts as HTML; the stylesheet shows one, by window width."""
     return f'<span class="to-wide-only">{wide}</span><span class="to-phone-only">{phone}</span>'
@@ -134,7 +139,7 @@ def render_header(*, show_answer: bool = True) -> None:
                     )
                 if state.is_demo():
                     st.markdown(
-                        '<span class="to-tag">' + _wide_or_phone(esc(_TAG), _TAG_SHORT) + "</span>",
+                        demo_tag_html(),
                         unsafe_allow_html=True,
                         width="content",
                     )

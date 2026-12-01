@@ -5,7 +5,7 @@
 
   // ------------------------------------------------------------------ demo buttons
   // Not links while DEMO_URL is "#". Once the demo is live the hero button becomes the
-  // primary action and the workbook download steps back to a secondary button.
+  // primary action and the workbook download is a plain text link.
   var url = typeof DEMO_URL === "string" ? DEMO_URL : "#";
   var workbookButton = document.getElementById("workbook-button");
   ["demo-button", "demo-button-2"].forEach(function (id) {
@@ -17,7 +17,8 @@
       btn.setAttribute("aria-disabled", "true");
       btn.classList.add("is-disabled");
       if (id === "demo-button" && workbookButton && btn.parentNode === workbookButton.parentNode) {
-        workbookButton.classList.remove("ghost");
+        workbookButton.classList.remove("text-link");
+        workbookButton.classList.add("button");
         btn.parentNode.insertBefore(workbookButton, btn);
       }
     } else {
@@ -223,7 +224,7 @@
       range.style.left = ((r.low / scale) * 100).toFixed(3) + "%";
       range.style.width = (((r.high - r.low) / scale) * 100).toFixed(3) + "%";
     }
-    bind("gone-share", Math.round((1 - l1 / sample.naive) * 100) + "%");
+    bind("gone-share", Math.round((1 - r.base / sample.naive) * 100) + "%");
     box.classList.add("is-before");
     if (card) card.classList.remove("is-run");
     later(function () {
@@ -684,7 +685,7 @@
     var volume = r.base - l1;
     if (volume > 0) {
       rows.push({
-        cls: "s-bulk", name: "+ Buying in bulk", title: "Volume consolidation", val: "+" + money1(volume),
+        cls: "s-bulk", name: "+ Extra saving from buying in bulk", title: "Volume consolidation", val: "+" + money1(volume),
         from: l1, to: r.base, amount: volume, tone: "t-keep",
         why: "Buying both companies' volume from fewer suppliers earns a bulk discount, estimated category by category with a cautious discount rate."
       });
@@ -885,7 +886,7 @@
       ["Quick estimate (for contrast)", money1(sample.naive), ""],
       ["Removed by the seven checks", "−" + money1(removed), "neg"],
       ["Price savings that hold up", money1(l1), ""],
-      ["+ Buying in bulk", "+" + money1(Math.max(0, r.base - l1)), ""],
+      ["+ Extra saving from buying in bulk", "+" + money1(Math.max(0, r.base - l1)), ""],
       ["Defensible yearly saving", money1(r.base), "hl"],
       ["Low to high range", rangeText(r.low, r.high), ""],
       ["Tie-out check", "OK", "ok"]

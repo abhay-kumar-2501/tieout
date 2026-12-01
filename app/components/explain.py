@@ -164,7 +164,7 @@ PLAIN_LABELS: dict[str, str] = {
     "Contract lock-in": "Locked by contracts",
     "Capture probability": "Not won in negotiation",
     "Defensible price harmonisation (lever 1)": "Price savings that hold up",
-    "+ Volume consolidation (lever 2)": "+ Buying in bulk",
+    "+ Volume consolidation (lever 2)": "+ Extra saving from buying in bulk",
     "Defensible run-rate saving": "Saving that holds up, each year",
 }
 _RAW_LABELS = {plain: raw for raw, plain in PLAIN_LABELS.items()}

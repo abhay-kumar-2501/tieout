@@ -105,6 +105,9 @@ button { font: inherit; color: inherit; }
 .button.ghost { background: var(--surface); color: var(--teal-dark); border-color: var(--control); box-shadow: none; }
 .button.ghost:hover { background: var(--teal-tint); border-color: var(--teal); color: var(--teal-dark); }
 .button.ghost:hover .i { transform: translateY(2px); }
+.text-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font-weight: 600; color: var(--teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+.text-link:hover { color: var(--teal); }
+.actions { align-items: center; }
 .button.is-disabled, .button.is-disabled:hover { background: transparent; color: var(--muted); border: 1px dashed var(--control); cursor: default; transform: none; box-shadow: none; }
 .name-note { font-size: var(--text-small); color: var(--muted); max-width: 34em; margin: -14px 0 24px; }
 .wake-note { font-size: var(--text-small); color: var(--muted); max-width: 34em; margin: -6px 0 12px; }

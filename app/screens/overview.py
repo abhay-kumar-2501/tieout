@@ -21,7 +21,7 @@ from components.explain import (
     render_explore,
     step_reason,
 )
-from components.header import normalize_view, render_header
+from components.header import demo_tag_html, normalize_view, render_header
 from components.style import esc, icon_badge
 from components.trace import show_working
 
@@ -78,8 +78,8 @@ def _compare_card(top: dict) -> None:
             f'<div class="to-bar to-bar-range" style="left:{lo * 100:.1f}%;'
             f'width:{max(hi - lo, 0.005) * 100:.1f}%"></div>'
             f'<div class="to-bar-mark" style="left:{mid * 100:.1f}%"></div></div>'
-            '<div class="to-compare-legend">Solid: the low case. Faded: up to the high case. '
-            f"Line: the base case, {esc(money(base))} a year.</div></div>"
+            '<div class="to-compare-legend">Dark bar: low estimate. Light bar: high estimate. '
+            f"Line: most likely, {esc(money(base))} a year.</div></div>"
             f'<div class="to-compare-note">About <strong>{survives}%</strong> of the quick '
             "estimate survives the checks. The bridge below shows what each check took out "
             "and why.</div></div>",
@@ -96,8 +96,9 @@ def render_hero(results, mode: str) -> dict:
             [7, 5], gap="large", vertical_alignment="center"
         )
         with text:
+            tag = f'<div class="to-hero-tag">{demo_tag_html()}</div>' if state.is_demo() else ""
             st.markdown(
-                '<div class="to-eyebrow">The answer for this merger</div>'
+                tag + '<div class="to-eyebrow">The answer for this merger</div>'
                 f'<div class="to-hero-title">{whose} can defend '
                 f'<span class="to-hl">{esc(top["range_text"])} a year</span> in savings from '
                 "buying together.</div>"

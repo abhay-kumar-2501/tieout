@@ -116,3 +116,20 @@ def test_trap_is_a_unit_error_removed_by_bridge_step_one(sample):
     step1 = detail[detail["step"] == 1].groupby("canonical_item_id")["amount_removed"].sum()
     assert any(abs(v - trap["removed"]) < 0.01 for v in step1)
     assert trap["removed"] <= SAMPLES[sample["id"]]["lever1"]["steps"][0]
+
+
+@pytest.mark.parametrize("sample", MANIFEST, ids=lambda s: s["id"])
+def test_doesnt_hold_up_share_uses_the_base_case_like_the_app(sample):
+    """One basis everywhere: the landing's "N% doesn't hold up" is 1 - base/quick, so it
+    is the complement of the app's "About M% of the quick estimate survives"."""
+    script = (SITE / "main.js").read_text(encoding="utf-8")
+    assert 'bind("gone-share", Math.round((1 - r.base / sample.naive) * 100)' in script
+    s = SAMPLES[sample["id"]]
+    assert 0 < s["defensible_recurring"]["base"] < s["naive"]
+
+
+def test_plain_labels_on_the_landing_page():
+    html = _html()
+    assert "For teams planning a merger" in html
+    assert "Extra saving from buying in bulk" in html and "Bulk-buying bonus" not in html
+    assert 'class="text-link"' in html and "Download the Excel workbook" in html
