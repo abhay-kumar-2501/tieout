@@ -10,6 +10,25 @@ for path in (APP_DIR.parent, APP_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
+
+def _forget_stale_modules() -> None:
+    """Drop the app's imported modules when any source file changed.
+
+    Streamlit keeps imported modules between runs, and a host that updates the files of a
+    running app (Streamlit Community Cloud after a push) can be left running the old
+    ``components`` code under the new pages, which fails on the first new import.
+    """
+    roots = (APP_DIR, APP_DIR.parent / "tieout")
+    stamp = max(p.stat().st_mtime_ns for root in roots for p in root.rglob("*.py"))
+    if getattr(sys, "_tieout_source_stamp", None) != stamp:
+        for name in [m for m in sys.modules if m.split(".")[0] in ("components", "tieout")]:
+            if name == "components" or name.startswith(("components.", "tieout.views")):
+                del sys.modules[name]
+        sys._tieout_source_stamp = stamp  # type: ignore[attr-defined]
+
+
+_forget_stale_modules()
+
 import streamlit as st  # noqa: E402
 from components.header import render_header  # noqa: E402
 from components.style import inject_style  # noqa: E402
