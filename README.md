@@ -4,7 +4,7 @@
 
 Tie-Out sizes the procurement savings of a merger from the two companies' purchasing extracts. It matches vendors and items across them, then walks the naive savings figure down to a defensible range, with every dollar traceable to source rows.
 
-**Live:** [app](https://tie-out.streamlit.app/) · [landing page](https://abhay-kumar-2501.github.io/tieout/)
+**Live:** [app](https://tie-out.streamlit.app/) · [landing page](https://abhay-kumar.com/tieout/)
 
 On the demo data (a synthetic merger of about 60,000 purchasing lines and $522M of in-scope spend) the naive figure is $32M and the defensible run-rate saving is $6–13M. The landing page and the app both open on this first of four [sample mergers](#sample-mergers); the others are one click away.
 
