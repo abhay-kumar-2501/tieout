@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
+CANONICAL_URL = "https://abhay-kumar.com/tieout/"
 SAMPLE_DOWNLOADS = {"assets/tieout_workbook.xlsx", "assets/tieout_deck.pptx"}
 
 
@@ -63,6 +64,8 @@ def test_local_references_resolve():
 
 def test_no_external_resource_loads():
     for tag, attr, value in _parse().refs:
+        if value == CANONICAL_URL and tag == "link":
+            continue  # rel="canonical" names the page's own address; browsers never load it
         if re.match(r"^https?://", value):
             assert tag == "a", f"<{tag} {attr}={value}> loads an external resource"
     for name in ("styles.css", "main.js", "config.js", "data.js"):
