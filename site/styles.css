@@ -381,9 +381,10 @@ a.get-card:hover { transform: translateY(-4px); border-color: var(--teal); color
 .get-card.deck { grid-column: 8 / span 5; }
 .get-card.demo-card { grid-column: 1 / -1; background: var(--night); color: var(--on-night); border-color: var(--night); position: relative; overflow: hidden; }
 .demo-card::after { content: ""; position: absolute; right: -80px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(109, 185, 172, 0.28), transparent); pointer-events: none; }
-.demo-card .get-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "h btn" "p btn" "note btn"; gap: 4px 32px; align-items: center; position: relative; z-index: 1; }
+.demo-card .get-text { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "h btn" "p btn" "wake btn" "note btn"; gap: 4px 32px; align-items: center; position: relative; z-index: 1; }
 .demo-card h3 { grid-area: h; font-size: var(--text-chapter); }
-.demo-card .get-text p:not(.bridge-link-note) { grid-area: p; margin: 0; }
+.demo-card .get-text p:not(.bridge-link-note):not(.wake-note) { grid-area: p; margin: 0; }
+.demo-card .wake-note { grid-area: wake; margin: 0; font-size: var(--text-small); }
 .demo-card .bridge-link-note { grid-area: note; }
 .demo-card .get-text .button { grid-area: btn; }
 .get-text { padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -508,7 +509,7 @@ td.strong { font-weight: 600; color: var(--teal-dark); }
   .tie-panel.is-tied .tie-knot { transform: rotate(450deg); }
 }
 @media (max-width: 680px) {
-  .demo-card .get-text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "p" "btn" "note"; }
+  .demo-card .get-text { grid-template-columns: minmax(0, 1fr); grid-template-areas: "h" "p" "btn" "wake" "note"; }
   .demo-card .get-text .button { justify-self: start; margin-top: 14px; }
   .chapter-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chapter-rail a { width: 100%; }
