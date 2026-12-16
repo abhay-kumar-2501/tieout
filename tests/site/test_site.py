@@ -76,6 +76,14 @@ def test_config_demo_url_is_the_live_app_or_the_placeholder():
     assert re.search(r'^const DEMO_URL = "(#|https://[a-z0-9-]+\.streamlit\.app/)";$', text, re.M)
 
 
+def test_demo_links_work_without_javascript():
+    config = (SITE / "config.js").read_text(encoding="utf-8")
+    url = re.search(r'^const DEMO_URL = "([^"]+)";$', config, re.M).group(1)
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    for button in ("demo-button", "demo-button-2"):
+        assert f'id="{button}" class="button" href="{url}"' in html
+
+
 def test_video_block_is_commented_out():
     p = _parse()
     assert "video" not in p.tags
