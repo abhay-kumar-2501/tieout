@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "site"
+CANONICAL_URL = "https://abhay-kumar.com/tieout/"
 SAMPLE_DOWNLOADS = {"assets/tieout_workbook.xlsx", "assets/tieout_deck.pptx"}
 
 
@@ -63,6 +64,8 @@ def test_local_references_resolve():
 
 def test_no_external_resource_loads():
     for tag, attr, value in _parse().refs:
+        if value == CANONICAL_URL and tag == "link":
+            continue  # rel="canonical" names the page's own address; browsers never load it
         if re.match(r"^https?://", value):
             assert tag == "a", f"<{tag} {attr}={value}> loads an external resource"
     for name in ("styles.css", "main.js", "config.js", "data.js"):
@@ -74,6 +77,14 @@ def test_no_external_resource_loads():
 def test_config_demo_url_is_the_live_app_or_the_placeholder():
     text = (SITE / "config.js").read_text(encoding="utf-8")
     assert re.search(r'^const DEMO_URL = "(#|https://[a-z0-9-]+\.streamlit\.app/)";$', text, re.M)
+
+
+def test_demo_links_work_without_javascript():
+    config = (SITE / "config.js").read_text(encoding="utf-8")
+    url = re.search(r'^const DEMO_URL = "([^"]+)";$', config, re.M).group(1)
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    for button in ("demo-button", "demo-button-2"):
+        assert f'id="{button}" class="button" href="{url}"' in html
 
 
 def test_video_block_is_commented_out():
