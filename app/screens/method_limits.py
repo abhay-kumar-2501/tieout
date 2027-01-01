@@ -21,7 +21,7 @@ mode = state.view()
 
 page_question("How does it work, and what can it not see?")
 screen_intro(
-    "How Tie-Out turns two messy purchasing files into a figure you can defend, how "
+    "How Tie-Out turns two messy purchasing files into a savings figure you can check, how "
     "accurate it is, what it cannot see, and what the trade words used across the app "
     "mean.",
     key="method",

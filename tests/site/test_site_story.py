@@ -130,6 +130,6 @@ def test_doesnt_hold_up_share_uses_the_base_case_like_the_app(sample):
 
 def test_plain_labels_on_the_landing_page():
     html = _html()
-    assert "For teams planning a merger" in html
+    assert "A personal project by Abhay Kumar" in html
     assert "Extra saving from buying in bulk" in html and "Bulk-buying bonus" not in html
     assert 'class="text-link"' in html and "Download the Excel workbook" in html
