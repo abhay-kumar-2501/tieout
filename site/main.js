@@ -693,7 +693,7 @@
     rows.push({
       cls: "s-end is-total is-last", name: "Holds up each year", title: "Defensible yearly saving", val: money1(r.base),
       from: 0, to: r.base, amount: r.base, tone: "t-keep", range: true,
-      why: "The number to put in front of a board: " + rangeText(r.low, r.high) + " a year, with " + money1(r.base) +
+      why: "The range that holds up is " + rangeText(r.low, r.high) + " a year, with " + money1(r.base) +
         " as the central case. Every dollar traces back to purchase lines."
     });
     chart.style.setProperty("--n", rows.length);

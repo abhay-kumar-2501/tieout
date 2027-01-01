@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/abhay-kumar-2501/tieout/actions/workflows/ci.yml/badge.svg)](https://github.com/abhay-kumar-2501/tieout/actions/workflows/ci.yml)
 
-Tie-Out sizes the procurement savings of a merger from the two companies' purchasing extracts. It matches vendors and items across them, then walks the naive savings figure down to a defensible range, with every dollar traceable to source rows.
+Tie-Out is a personal project by Abhay Kumar. It sizes the procurement savings of a merger from two companies' purchasing extracts, shown here on made-up companies. It matches vendors and items across them, then walks the naive savings figure down to a defensible range, with every dollar traceable to source rows.
 
 **Live:** [landing page](https://abhay-kumar.com/tieout/) · [app](https://tie-out.streamlit.app/) (if it is asleep, press "Yes, get this app back up!" and give it about a minute)
 
@@ -90,7 +90,7 @@ make demo
 
 This generates the held-out seed, scores it, runs the engine and rewrites `data/demo/`, then builds the other sample mergers into `data/samples/` (`make samples`) and the sample outputs in `site/assets/` (`make site-assets`). Every step is deterministic.
 
-## What is in the box
+## What is in it
 
 - Three levers: price harmonisation, volume consolidation and payment terms (a one-time cash release, never added to the run-rate saving).
 - A bridge from the naive figure to the defensible range, each step removing dollars once, with low, base and high cases.

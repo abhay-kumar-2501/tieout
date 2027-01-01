@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tieout"
 version = "0.1.0"
-description = "A clean-team workbench for procurement synergy sizing in mergers"
+description = "A personal project that sizes procurement savings in mergers"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Abhay Kumar" }]
